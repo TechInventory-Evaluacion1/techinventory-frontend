@@ -2,13 +2,13 @@ export const environment = {
   production: false,
 
   // --- CONFIGURACIÓN PARA DESARROLLO LOCAL (Docker / Spring Boot local) ---
-  catalogoApiUrl: 'http://localhost:8081/api/v1/productos',
+  catalogoApiUrl: 'http://localhost:8081/api/productos',
   inventarioApiUrl: 'http://localhost:8082/api/v1/inventario',
 
-  // --- CONFIGURACIÓN DE AWS (Comentada para cambiar fácilmente a la nube) ---
+  // --- CONFIGURACIÓN DE AWS NUBE (Descomentar para despliegue y video EFT) ---
   // apiGatewayUrl: 'https://lk7j2r33td.execute-api.us-east-1.amazonaws.com',
   // catalogoApiUrl: 'https://lk7j2r33td.execute-api.us-east-1.amazonaws.com/api/productos',
-  // inventarioApiUrl: 'http://44.223.67.156:8082/api/v1/inventario',
+  // inventarioApiUrl: 'https://lk7j2r33td.execute-api.us-east-1.amazonaws.com/api/v1/inventario',
 
   msal: {
     clientId: '489756c2-cdbb-4f16-8147-838100b537ea',

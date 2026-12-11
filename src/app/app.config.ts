@@ -43,18 +43,17 @@ export function MSALGuardConfigFactory(): MsalGuardConfiguration {
   return {
     interactionType: InteractionType.Redirect,
     authRequest: {
-      scopes: [...environment.msal.scopes]
+      scopes: [...environment.msal.scopes],
+      prompt: 'select_account'
     }
   };
 }
 
 export function MSALInterceptorConfigFactory(): MsalInterceptorConfiguration {
   const protectedResourceMap = new Map<string, Array<string>>();
-  
-  // Normalizamos la URL base eliminando barras finales y agregando el comodín /* 
-  // para que proteja /inventario, /inventario/3, /inventario/10, etc.
+
   const baseUrl = environment.inventarioApiUrl.replace(/\/+$/, '');
-  
+
   protectedResourceMap.set(baseUrl, [...environment.msal.scopes]);
   protectedResourceMap.set(`${baseUrl}/*`, [...environment.msal.scopes]);
 
