@@ -52,10 +52,16 @@ export function MSALGuardConfigFactory(): MsalGuardConfiguration {
 export function MSALInterceptorConfigFactory(): MsalInterceptorConfiguration {
   const protectedResourceMap = new Map<string, Array<string>>();
 
-  const baseUrl = environment.inventarioApiUrl.replace(/\/+$/, '');
+  const catalogoUrl = environment.catalogoApiUrl.replace(/\/+$/, '');
+  const inventarioUrl = environment.inventarioApiUrl.replace(/\/+$/, '');
 
-  protectedResourceMap.set(baseUrl, [...environment.msal.scopes]);
-  protectedResourceMap.set(`${baseUrl}/*`, [...environment.msal.scopes]);
+  // Proteger endpoints de Catálogo (/api/productos y subrutas)
+  protectedResourceMap.set(catalogoUrl, [...environment.msal.scopes]);
+  protectedResourceMap.set(`${catalogoUrl}/*`, [...environment.msal.scopes]);
+
+  // Proteger endpoints de Inventario (/api/v1/inventario y subrutas)
+  protectedResourceMap.set(inventarioUrl, [...environment.msal.scopes]);
+  protectedResourceMap.set(`${inventarioUrl}/*`, [...environment.msal.scopes]);
 
   return {
     interactionType: InteractionType.Redirect,
